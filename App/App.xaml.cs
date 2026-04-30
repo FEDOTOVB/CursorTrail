@@ -72,6 +72,42 @@ public partial class App : Application
 
     private void OnShowSettings(object? sender, EventArgs e)
     {
+        try
+        {
+            var settings = _settingsService?.Current ?? Core.Models.AppSettings.Default;
+
+            var window = new Presentation.Settings.SettingsWindow();
+            var vm = new Presentation.Settings.SettingsViewModel(settings.Trail);
+            window.DataContext = vm;
+
+            // Keep the overlay visible and apply live preview while editing settings
+            void VmOnPropertyChanged(object? s, System.ComponentModel.PropertyChangedEventArgs args)
+            {
+                var live = vm.ToTrailConfig();
+                _overlayWindow?.ApplyConfig(live);
+            }
+
+            vm.PropertyChanged += VmOnPropertyChanged;
+            try
+            {
+                var result = window.ShowDialog();
+                if (result == true)
+                {
+                    var newTrail = vm.ToTrailConfig();
+                    var newSettings = new Core.Models.AppSettings(newTrail, settings.Hotkey);
+                    _settingsService?.SaveAsync(newSettings);
+                    _overlayWindow?.ApplyConfig(newTrail);
+                }
+            }
+            finally
+            {
+                vm.PropertyChanged -= VmOnPropertyChanged;
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Failed to open settings window: {ex}");
+        }
     }
 
     private void OnExit(object? sender, EventArgs e)

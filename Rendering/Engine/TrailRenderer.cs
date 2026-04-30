@@ -71,12 +71,11 @@ public sealed class TrailRenderer : ITrailRenderer
         for (int i = 0; i < particleCount; i++)
         {
             var particle = _particlePool.Acquire();
+            var dir = new Vector((Random.Shared.NextSingle() - 0.5f) * 80, (Random.Shared.NextSingle() - 0.5f) * 80);
+
             particle.Reset(
                 cursorPos,
-                new Vector(
-                    (Random.Shared.NextSingle() - 0.5f) * 80,
-                    (Random.Shared.NextSingle() - 0.5f) * 80
-                ),
+                dir,
                 0.6f + Random.Shared.NextSingle() * 0.6f,
                 _config.Opacity,
                 3.0f + Random.Shared.NextSingle() * 4.0f

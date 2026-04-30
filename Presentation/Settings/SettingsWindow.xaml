@@ -1,0 +1,53 @@
+<Window x:Class="CursorTrail.Presentation.Settings.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:CursorTrail.Presentation.Settings"
+        xmlns:controls="clr-namespace:CursorTrail.Presentation.Controls"
+        Title="Settings" Height="400" Width="600"
+        WindowStyle="None" ResizeMode="NoResize" Background="#1a1a1a" AllowsTransparency="True" Opacity="0">
+    <Window.Resources>
+        <Storyboard x:Key="FadeIn">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2" />
+        </Storyboard>
+    </Window.Resources>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="CursorTrail Settings" Foreground="White" FontSize="18" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,16" HorizontalAlignment="Stretch">
+            <StackPanel Width="360">
+                <TextBlock Text="Max Particles" Foreground="White" />
+                <Slider Minimum="10" Maximum="500" Value="{Binding MaxParticles, Mode=TwoWay}" />
+
+                <TextBlock Text="Density" Foreground="White" Margin="0,8,0,0" />
+                <Slider Minimum="0.1" Maximum="10" Value="{Binding Density, Mode=TwoWay}" />
+
+                <TextBlock Text="Opacity" Foreground="White" Margin="0,8,0,0" />
+                <Slider Minimum="1" Maximum="255" Value="{Binding Opacity, Mode=TwoWay}" />
+
+                <TextBlock Text="Easing" Foreground="White" Margin="0,8,0,0" />
+                <ComboBox ItemsSource="{Binding Source={x:Static local:EasingItems.Items}}" SelectedItem="{Binding Easing, Mode=TwoWay}" />
+
+                <TextBlock Text="Wave" Foreground="White" Margin="0,8,0,0" />
+                <CheckBox IsChecked="{Binding Wave, Mode=TwoWay}" Foreground="White" />
+
+                <TextBlock Text="Accent Color" Foreground="White" Margin="0,8,0,0" />
+                <controls:ColorPicker DataContext="{Binding}" />
+            </StackPanel>
+
+                <Border Width="200" Height="200" Background="#222" Margin="16,0,0,0">
+                <controls:PreviewControl DataContext="{Binding}" />
+            </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="0,0,8,0" />
+            <Button Content="Apply" Command="{Binding ApplyCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>
